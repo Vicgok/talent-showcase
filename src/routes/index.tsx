@@ -5,6 +5,7 @@ import { CountUp } from "@/components/CountUp";
 import { ServiceCard } from "@/components/ServiceCard";
 import { Reveal } from "@/components/Reveal";
 import { MUAFlowFeature, MUAFlowSpotlight } from "@/components/MUAFlowFeature";
+import { ArghostionFeature } from "@/components/ArghostionFeature";
 import { SkillsCloud } from "@/components/SkillsCloud";
 import { ContactCTA } from "@/components/ContactCTA";
 import { pageMetadata, PERSON_JSONLD, PROFILE_PAGE_JSONLD, WEBSITE_JSONLD } from "@/lib/seo";
@@ -108,11 +109,13 @@ function HomePage() {
 
       <MUAFlowFeature />
 
+      <ArghostionFeature />
+
       {/* Established enterprise impact */}
       <section className="border-b border-foreground/15">
         <div className="mx-auto max-w-350 px-5 md:px-10 py-16 md:py-24">
           <Reveal>
-            <p className="font-label text-sm tracking-widest text-accent">03 / IMPACT</p>
+            <p className="font-label text-sm tracking-widest text-accent">04 / IMPACT</p>
           </Reveal>
           <Reveal delay={80}>
             <h2 className="mt-4 font-display text-3xl md:text-5xl text-foreground max-w-3xl">
@@ -147,7 +150,7 @@ function HomePage() {
         <div className="mx-auto max-w-350 px-5 md:px-10 py-20 md:py-28">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-end">
             <div className="md:col-span-7">
-              <SectionLabel number="04" label="SERVICES" />
+              <SectionLabel number="05" label="SERVICES" />
               <h2 className="mt-6 font-display text-4xl md:text-6xl leading-tight text-foreground">
                 The Work I <em>Do Best.</em>
               </h2>
@@ -175,7 +178,7 @@ function HomePage() {
       {/* WORK TEASER */}
       <section className="border-b border-foreground/15">
         <div className="mx-auto max-w-350 px-5 md:px-10 py-20 md:py-28">
-          <SectionLabel number="05" label="WORK" />
+          <SectionLabel number="06" label="WORK" />
           <h2 className="mt-6 font-display text-4xl md:text-6xl leading-tight text-foreground max-w-4xl">
             6.5+ Years. 4 Companies.
             <br />
@@ -218,7 +221,7 @@ function HomePage() {
 
       <section className="border-b border-foreground/15">
         <div className="project-wrap">
-          <SectionLabel number="06" label="EXPERTISE" />
+          <SectionLabel number="07" label="EXPERTISE" />
           <h2 className="mt-6 font-display text-4xl md:text-6xl">
             The Stack I <em>Reach For.</em>
           </h2>
@@ -234,7 +237,7 @@ function HomePage() {
         <div className="mx-auto max-w-350 px-5 md:px-10 py-20 md:py-28">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-4">
-              <SectionLabel number="07" label="BUILD IN PUBLIC" />
+              <SectionLabel number="08" label="BUILD IN PUBLIC" />
             </div>
 
             <div className="lg:col-span-8">
@@ -272,7 +275,7 @@ function HomePage() {
         </div>
       </section>
 
-      <ContactCTA sectionNumber="08" />
+      <ContactCTA sectionNumber="09" />
     </>
   );
 }
