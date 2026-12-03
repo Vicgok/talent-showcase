@@ -21,6 +21,7 @@ import { Route as ActlaterRouteImport } from './routes/actlater'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ProjectsMuaflowRouteImport } from './routes/projects.muaflow'
+import { Route as ProjectsArghostionRouteImport } from './routes/projects.arghostion'
 
 const WorkRoute = WorkRouteImport.update({
   id: '/work',
@@ -77,6 +78,11 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProjectsArghostionRoute = ProjectsArghostionRouteImport.update({
+  id: '/projects/arghostion',
+  path: '/projects/arghostion',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProjectsMuaflowRoute = ProjectsMuaflowRouteImport.update({
   id: '/projects/muaflow',
   path: '/projects/muaflow',
@@ -95,6 +101,7 @@ export interface FileRoutesByFullPath {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/whattocook': typeof WhattocookRoute
   '/work': typeof WorkRoute
+  '/projects/arghostion': typeof ProjectsArghostionRoute
   '/projects/muaflow': typeof ProjectsMuaflowRoute
 }
 export interface FileRoutesByTo {
@@ -109,6 +116,7 @@ export interface FileRoutesByTo {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/whattocook': typeof WhattocookRoute
   '/work': typeof WorkRoute
+  '/projects/arghostion': typeof ProjectsArghostionRoute
   '/projects/muaflow': typeof ProjectsMuaflowRoute
 }
 export interface FileRoutesById {
@@ -124,6 +132,7 @@ export interface FileRoutesById {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/whattocook': typeof WhattocookRoute
   '/work': typeof WorkRoute
+  '/projects/arghostion': typeof ProjectsArghostionRoute
   '/projects/muaflow': typeof ProjectsMuaflowRoute
 }
 export interface FileRouteTypes {
@@ -140,6 +149,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/whattocook'
     | '/work'
+    | '/projects/arghostion'
     | '/projects/muaflow'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -154,6 +164,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/whattocook'
     | '/work'
+    | '/projects/arghostion'
     | '/projects/muaflow'
   id:
     | '__root__'
@@ -168,6 +179,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/whattocook'
     | '/work'
+    | '/projects/arghostion'
     | '/projects/muaflow'
   fileRoutesById: FileRoutesById
 }
@@ -184,6 +196,7 @@ export interface RootRouteChildren {
   WhattocookRoute: typeof WhattocookRoute
   WorkRoute: typeof WorkRoute
   ProjectsMuaflowRoute: typeof ProjectsMuaflowRoute
+  ProjectsArghostionRoute: typeof ProjectsArghostionRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -265,6 +278,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/projects/arghostion': {
+      id: '/projects/arghostion'
+      path: '/projects/arghostion'
+      fullPath: '/projects/arghostion'
+      preLoaderRoute: typeof ProjectsArghostionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/projects/muaflow': {
       id: '/projects/muaflow'
       path: '/projects/muaflow'
@@ -288,6 +308,7 @@ const rootRouteChildren: RootRouteChildren = {
   WhattocookRoute: WhattocookRoute,
   WorkRoute: WorkRoute,
   ProjectsMuaflowRoute: ProjectsMuaflowRoute,
+  ProjectsArghostionRoute: ProjectsArghostionRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

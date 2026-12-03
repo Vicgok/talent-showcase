@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { muaflow } from "@/lib/projects";
+import { muaflow, arghostion } from "@/lib/projects";
 import type {} from "@tanstack/react-start";
 
 const BASE_URL = "https://www.vigneshwaraak.co.in";
@@ -17,6 +17,7 @@ export const Route = createFileRoute("/sitemap.xml")({
         const entries: SitemapEntry[] = [
           { path: "/", changefreq: "monthly", priority: "1.0" },
           { path: muaflow.path, changefreq: "monthly", priority: "0.9" },
+          { path: arghostion.path, changefreq: "monthly", priority: "0.8" },
           { path: "/work", changefreq: "monthly", priority: "0.9" },
           { path: "/services", changefreq: "monthly", priority: "0.9" },
           { path: "/expertise", changefreq: "monthly", priority: "0.7" },
