@@ -22,7 +22,7 @@ jobs:
           node-version: "22"
       - name: Install browser
         run: |
-          npm install --no-save --ignore-scripts playwright@1.56.1
+          npm install --no-save --ignore-scripts playwright@1.56.1 sharp@0.34.5
       - name: Capture current website
         run: |
           node <<'EOF'
@@ -37,15 +37,16 @@ jobs:
             await browser.close();
           })().catch(e=>{console.error(e);process.exit(1)});
           EOF
-          python -m pip install pillow
-          python - <<'PY'
-          from PIL import Image
-          im=Image.open('/tmp/arghostion-home.png').convert('RGB')
-          assert im.width>=2000 and im.height>=1400
-          im.save('public/images/arghostion-home.webp',format='WEBP',quality=92,method=6)
-          import os
-          print('Captured:',im.size,'webp bytes:',os.stat('public/images/arghostion-home.webp').st_size)
-          PY
+          node <<'NODE'
+          const sharp = require('sharp');
+          (async () => {
+            const source = '/tmp/arghostion-home.png';
+            const meta = await sharp(source).metadata();
+            if (meta.width < 2000 || meta.height < 1400) throw new Error('Retina capture too small');
+            const output = await sharp(source).webp({quality:92,effort:6}).toFile('public/images/arghostion-home.webp');
+            console.log('Captured:',meta.width,meta.height,'WebP bytes:',output.size);
+          })().catch(e=>{console.error(e);process.exit(1)});
+          NODE
       - name: Push updated screenshot
         run: |
           git config user.name "github-actions[bot]"
